@@ -18,6 +18,16 @@ import com.example.mymobilepractic.ui.theme.ExamenTheme
 import com.example.mymobilepractic.ui.view.*
 
 class MainActivity : ComponentActivity() {
+
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Главная точка входа в приложение. Инициализирует splash-экран, включает режим
+     * edge-to-edge отображения, устанавливает тему ExamenTheme и настраивает навигацию
+     * между экранами: регистрация, вход, восстановление пароля, верификация OTP-кода
+     * и установка нового пароля. Стартовым экраном является экран регистрации.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)

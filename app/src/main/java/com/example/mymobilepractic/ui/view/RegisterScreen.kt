@@ -38,6 +38,17 @@ import kotlin.let
 import kotlin.text.isNotBlank
 import kotlin.text.trim
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-экран регистрации пользователя. Содержит поля ввода имени, email и пароля
+ * с возможностью переключения видимости пароля, чекбокс согласия на обработку
+ * персональных данных и кнопку регистрации. Выполняет клиентскую валидацию формы:
+ * проверяет заполненность имени, корректность email, минимальную длину пароля (6 символов)
+ * и принятие условий. При нажатии кнопки передаёт данные в SignUpViewModel для отправки
+ * запроса на сервер. В случае ошибки отображает Toast-уведомление.
+ */
 @Composable
 fun RegisterScreen(
     modifier: Modifier = Modifier,
@@ -50,8 +61,6 @@ fun RegisterScreen(
     var showPassword by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
 
-    // Используем .verticalScroll(rememberScrollState()) в модификаторе Column,
-    // но с fillMaxHeight() для правильной работы веса (weight)
     val scrollState = rememberScrollState()
     val context = LocalContext.current
 
@@ -70,8 +79,6 @@ fun RegisterScreen(
         modifier = modifier.fillMaxSize(),
         color = Color.White
     ) {
-        // Чтобы weight(1f) работал внутри скролла, используем fillMaxSize()
-        // и verticalScroll().
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -171,7 +178,15 @@ fun RegisterScreen(
     }
 }
 
-// ОСТАВЬТЕ StyledTextField и ShieldCheckbox ТАКИМИ ЖЕ, КАК БЫЛИ
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Переиспользуемый Composable-компонент стилизованного текстового поля ввода.
+ * Поддерживает настройку placeholder, иконки справа (trailingIcon), типа клавиатуры
+ * и визуальной трансформации текста (например, скрытие пароля). Оформлен с
+ * закруглёнными углами и серым фоном без видимой рамки.
+ */
 @Composable
 private fun StyledTextField(
     value: String,
@@ -200,6 +215,14 @@ private fun StyledTextField(
     )
 }
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-компонент кастомного чекбокса. Представляет собой квадратный блок
+ * с закруглёнными углами, который меняет цвет фона при переключении состояния:
+ * голубой (0xFF48B2E7) при выбранном и серый (0xFFF2F2F2) при невыбранном.
+ */
 @Composable
 fun ShieldCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     val backgroundColor = if (checked) Color(0xFF48B2E7) else Color(0xFFF2F2F2)
@@ -214,6 +237,13 @@ fun ShieldCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     }
 }
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Preview-функция для предварительного просмотра экрана регистрации
+ * в Android Studio с применением темы ExamenTheme.
+ */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun RegisterScreenPreview() {

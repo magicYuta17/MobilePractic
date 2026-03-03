@@ -14,6 +14,16 @@ class SignInViewModel : ViewModel() {
     var showDialog = mutableStateOf(false)
     var dialogText = mutableStateOf("")
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Выполняет авторизацию пользователя. Отправляет на сервер запрос с данными
+     * для входа (email и пароль). При успешном ответе сохраняет access_token и
+     * userId в UserSession и осуществляет переход на главный экран (home),
+     * очищая стек навигации от экрана входа. В случае ошибки авторизации или
+     * сетевой ошибки устанавливает текст диалогового окна и флаг его отображения.
+     */
     fun signIn(signInRequest: SignInRequest, navController: NavController) {
         viewModelScope.launch {
             try {

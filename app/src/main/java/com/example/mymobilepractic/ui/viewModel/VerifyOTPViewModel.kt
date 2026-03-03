@@ -1,7 +1,7 @@
 package com.example.mymobilepractic.ui.viewModel
 
+import android.app.AlertDialog
 import android.content.Context
-import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
@@ -11,7 +11,30 @@ import kotlinx.coroutines.launch
 
 class VerifyOTPViewModel : ViewModel() {
 
-    // type: "signup" или "recovery"
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Отображает AlertDialog с заданным заголовком и сообщением.
+     */
+    private fun showAlert(context: Context, title: String, message: String) {
+        AlertDialog.Builder(context)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton("ОК") { dialog, _ -> dialog.dismiss() }
+            .show()
+    }
+
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Выполняет верификацию OTP-кода, введённого пользователем. Отправляет запрос
+     * на сервер с email, токеном и типом верификации ("signup" или "recovery").
+     * При успешной верификации для восстановления пароля — переходит на экран
+     * установки нового пароля, для регистрации — переходит на экран входа.
+     * В случае ошибки отображает соответствующий AlertDialog.
+     */
     fun verifyOTP(
         email: String,
         token: String,
@@ -42,10 +65,10 @@ class VerifyOTPViewModel : ViewModel() {
                         }
                     }
                 } else {
-                    Toast.makeText(context, "Неверный код", Toast.LENGTH_SHORT).show()
+                    showAlert(context, "Ошибка", "Неверный код")
                 }
             } catch (e: Exception) {
-                Toast.makeText(context, "Ошибка сети: ${e.message}", Toast.LENGTH_SHORT).show()
+                showAlert(context, "Ошибка сети", "Ошибка сети: ${e.message}")
             }
         }
     }

@@ -19,17 +19,27 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.mymobilepractic.ui.viewModel.ForgotPasswordViewModel
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Экран восстановления пароля. Позволяет пользователю ввести свой email, отправляет запрос
+ * на восстановление и отображает диалог с подтверждением.
+ */
 @Composable
 fun ForgotPasswordScreen(
     navController: NavController,
     viewModel: ForgotPasswordViewModel = viewModel()
 ) {
+    // Хранит введенный пользователем email
     var email by remember { mutableStateOf("") }
-    val showDialog = viewModel.showDialog.value // Диалог "Проверьте ваш Email"
+    // Получает состояние отображения диалога "Проверьте ваш Email"
+    val showDialog = viewModel.showDialog.value
 
+    // Если showDialog == true, отображается диалог с подтверждением
     if (showDialog) {
         AlertDialog(
-            onDismissRequest = { viewModel.showDialog.value = false },
+            onDismissRequest = { viewModel.showDialog.value = false }, // Закрытие диалога по клику вне
             containerColor = Color.White,
             icon = {
                 Box(
@@ -52,8 +62,8 @@ fun ForgotPasswordScreen(
                 )
             },
             confirmButton = {
-                // При нажатии переходим на OTP экран
-                // Передаем тип "recovery", чтобы OTP экран знал, что мы восстанавливаем пароль
+                // При нажатии закрываем диалог и переходим на экран подтверждения OTP
+                // Передаем переменную email и тип "recovery" для восстановления пароля
                 Button(
                     onClick = {
                         viewModel.showDialog.value = false
@@ -67,6 +77,7 @@ fun ForgotPasswordScreen(
         )
     }
 
+    // Основной контейнер для элементов экрана
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         Column(
             modifier = Modifier
@@ -74,7 +85,7 @@ fun ForgotPasswordScreen(
                 .padding(24.dp)
         ) {
             Spacer(modifier = Modifier.height(50.dp))
-            // Кнопка Назад
+            // Кнопка "Назад" для возврата на предыдущий экран
             Box(
                 modifier = Modifier
                     .size(32.dp)
@@ -83,14 +94,30 @@ fun ForgotPasswordScreen(
                     .clickable { navController.popBackStack() },
                 contentAlignment = Alignment.Center
             ) {
+                // Можно добавить иконку или оставить пустым
             }
 
             Spacer(modifier = Modifier.height(30.dp))
-            Text("Забыл Пароль", fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            // Заголовок экрана
+            Text(
+                "Забыл Пароль",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Введите Свою Учетную Запись\nДля Сброса", fontSize = 14.sp, color = Color.Gray, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            // Подзаголовок с инструкцией
+            Text(
+                "Введите Свою Учетную Запись\nДля Сброса",
+                fontSize = 14.sp,
+                color = Color.Gray,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
 
             Spacer(modifier = Modifier.height(40.dp))
+            // Поле ввода email
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
@@ -106,12 +133,15 @@ fun ForgotPasswordScreen(
             )
 
             Spacer(modifier = Modifier.height(30.dp))
+            // Кнопка для отправки письма восстановления
             Button(
                 onClick = {
-                    // Вызываем ViewModel для отправки письма
+                    // Вызов функции ViewModel для отправки запроса восстановления
                     viewModel.sendRecoveryEmail(email)
                 },
-                modifier = Modifier.fillMaxWidth().height(50.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF48B2E7))
             ) {

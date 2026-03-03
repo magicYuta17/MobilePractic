@@ -11,6 +11,15 @@ class ForgotPasswordViewModel : ViewModel() {
     val showDialog = mutableStateOf(false)
     val errorMessage = mutableStateOf<String?>(null)
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Отправляет запрос на сервер для восстановления пароля по указанному email.
+     * При успешном ответе устанавливает флаг showDialog для отображения диалога
+     * с уведомлением о необходимости проверить почту. В случае ошибки сервера
+     * или сети устанавливает соответствующее сообщение в errorMessage.
+     */
     fun sendRecoveryEmail(email: String) {
         viewModelScope.launch {
             try {

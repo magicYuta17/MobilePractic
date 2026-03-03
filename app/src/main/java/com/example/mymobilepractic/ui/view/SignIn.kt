@@ -34,6 +34,15 @@ import com.example.mymobilepractic.ui.viewModel.SignInViewModel
 import com.example.mymobilepractic.data.model.SignInRequest
 import kotlin.text.trim
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-экран авторизации пользователя. Содержит поля ввода email и пароля
+ * с возможностью переключения видимости пароля, кнопку входа, ссылку на
+ * восстановление пароля и навигацию на экран регистрации. При нажатии кнопки
+ * «Войти» передаёт данные в SignInViewModel для выполнения запроса авторизации.
+ */
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
@@ -69,7 +78,7 @@ fun LoginScreen(
 
             }
 
-            Spacer(modifier = Modifier.height(30.dp)) // Такой же отступ как в Register
+            Spacer(modifier = Modifier.height(30.dp))
 
             Text(
                 text = "Привет!",
@@ -90,7 +99,7 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(40.dp)) // Был 60, стал 40 для симметрии с Register
+            Spacer(modifier = Modifier.height(40.dp))
 
             // Email
             Text(
@@ -212,7 +221,15 @@ fun LoginScreen(
     }
 }
 
-// Переиспользуемый компонент для ввода текста (копия для автономности файла)
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Переиспользуемый Composable-компонент стилизованного текстового поля ввода.
+ * Поддерживает настройку placeholder, иконки справа (trailingIcon), типа клавиатуры
+ * и визуальной трансформации текста (например, скрытие пароля). Оформлен с
+ * закруглёнными углами и серым фоном без видимой рамки.
+ */
 @Composable
 private fun StyledTextField(
     value: String,
@@ -252,6 +269,13 @@ private fun StyledTextField(
     )
 }
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Preview-функция для предварительного просмотра экрана авторизации
+ * в Android Studio с применением темы ExamenTheme.
+ */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginScreenPreview() {

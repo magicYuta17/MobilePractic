@@ -17,16 +17,36 @@ class NewPasswordViewModel : ViewModel() {
     val confirmPassword = mutableStateOf("")
     val passwordError = mutableStateOf<String?>(null)
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Обновляет значение поля пароля и запускает валидацию совпадения паролей.
+     */
     fun updatePassword(newPassword: String) {
         password.value = newPassword
         validatePasswords()
     }
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Обновляет значение поля подтверждения пароля и запускает валидацию совпадения паролей.
+     */
     fun updateConfirmPassword(newConfirmPassword: String) {
         confirmPassword.value = newConfirmPassword
         validatePasswords()
     }
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Проверяет корректность введённых паролей: совпадение пароля и его подтверждения,
+     * а также минимальную длину пароля (не менее 6 символов). Устанавливает сообщение
+     * об ошибке в passwordError при несоответствии условиям.
+     */
     private fun validatePasswords() {
         passwordError.value = when {
             password.value != confirmPassword.value -> "Пароли не совпадают"
@@ -35,6 +55,15 @@ class NewPasswordViewModel : ViewModel() {
         }
     }
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Выполняет смену пароля пользователя. Проводит валидацию полей, извлекает
+     * access_token из UserSession, формирует запрос на сервер с email и новым паролем.
+     * При успешном ответе очищает данные сессии (userId, accessToken) и осуществляет
+     * переход на экран входа. В случае ошибки устанавливает сообщение в errorMessage.
+     */
     fun changePassword(email: String, navController: NavController) {
         viewModelScope.launch {
             try {
@@ -93,6 +122,12 @@ class NewPasswordViewModel : ViewModel() {
         }
     }
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Очищает текущее сообщение об ошибке, сбрасывая значение errorMessage в null.
+     */
     fun clearError() {
         errorMessage.value = null
     }

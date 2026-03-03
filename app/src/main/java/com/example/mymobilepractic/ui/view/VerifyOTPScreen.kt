@@ -29,6 +29,16 @@ import androidx.navigation.compose.rememberNavController
 import com.example.mymobilepractic.ui.theme.ExamenTheme
 import com.example.mymobilepractic.ui.viewModel.VerifyOTPViewModel
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-экран верификации OTP-кода. Отображает поле для ввода 8-значного кода,
+ * отправленного на email пользователя. При полном вводе кода автоматически запускает
+ * процесс верификации через VerifyOTPViewModel. Поддерживает два типа верификации:
+ * "signup" (регистрация) и "recovery" (восстановление пароля). Содержит кнопку
+ * возврата на предыдущий экран.
+ */
 @Composable
 fun VerifyOTPScreen(
     navController: NavHostController,
@@ -117,6 +127,15 @@ fun VerifyOTPScreen(
 }
 
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-компонент поля ввода OTP-кода. Представляет собой скрытое текстовое поле
+ * с числовой клавиатурой, визуально отображаемое как ряд отдельных ячеек (OtpCell).
+ * Каждая ячейка показывает введённый символ или остаётся пустой, текущая позиция
+ * ввода подсвечивается рамкой.
+ */
 @Composable
 fun OtpInputField(
     otpValue: TextFieldValue,
@@ -149,6 +168,14 @@ fun OtpInputField(
     }
 }
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Composable-компонент отдельной ячейки OTP-кода. Отображает один символ кода
+ * внутри стилизованного блока с закруглёнными углами. Если ячейка является текущей
+ * позицией ввода (isFocused), она выделяется красной рамкой.
+ */
 @Composable
 fun OtpCell(
     char: Char?,
@@ -180,6 +207,13 @@ fun OtpCell(
     }
 }
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Preview-функция для предварительного просмотра экрана верификации OTP-кода
+ * в Android Studio. Использует тестовый email и тип верификации "recovery".
+ */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun VerifyOTPScreenPreview() {

@@ -12,6 +12,15 @@ class SignUpViewModel : ViewModel() {
     val isLoading = mutableStateOf(false)
     val errorMessage = mutableStateOf<String?>(null)
 
+    /**
+     * @author Nikita Konkin Hokage
+     * @email konkinhokage@gmail.com
+     *
+     * Выполняет регистрацию пользователя. Отправляет на сервер запрос с email и паролем.
+     * При успешной регистрации осуществляет переход на экран верификации OTP-кода.
+     * В процессе выполнения управляет состоянием загрузки (isLoading) и сообщением
+     * об ошибке (errorMessage) для отображения в UI.
+     */
     fun signUp(email: String, password: String, navController: NavController) {
         viewModelScope.launch {
             try {

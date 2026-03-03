@@ -29,9 +29,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.examen.ui.theme.ExamenTheme
-import com.example.examen.ui.viewModel.SignInViewModel
-import com.example.examen.data.model.SignInRequest
+import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.viewModel.SignInViewModel
+import com.example.mymobilepractic.data.model.SignInRequest
 import kotlin.text.trim
 
 @Composable

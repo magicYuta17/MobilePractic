@@ -1,6 +1,6 @@
 package com.example.mymobilepractic.data
 
-import com.example.examen.data.service.UserManagementService
+import com.example.mymobilepractic.data.service.UserManagementService
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

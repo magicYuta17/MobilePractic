@@ -1,6 +1,6 @@
 package com.example.mymobilepractic.data.service
 
-import com.example.examen.data.model.*
+import com.example.mymobilepractic.data.model.*
 import retrofit2.Response
 import retrofit2.http.*
 

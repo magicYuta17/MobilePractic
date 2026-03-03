@@ -7,41 +7,66 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.view.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
-            MyMobilePracticTheme {
+            ExamenTheme {
+                val navController = rememberNavController()
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    NavHost(
+                        navController = navController,
+                        startDestination = "register",
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    ) {
+                        composable("login") { LoginScreen(navController = navController) }
+                        composable("register") { RegisterScreen(navController = navController) }
+
+                        composable("forgot_password") {
+                            ForgotPasswordScreen(navController)
+                        }
+                        composable(
+                            route = "verifyOTP/{email}/{type}",
+                            arguments = listOf(
+                                navArgument("email") { type = NavType.StringType },
+                                navArgument("type") { type = NavType.StringType }
+                            )
+                        ) { backStackEntry ->
+                            val email = backStackEntry.arguments?.getString("email") ?: ""
+                            val type = backStackEntry.arguments?.getString("type") ?: "signup"
+                            VerifyOTPScreen(
+                                navController = navController,
+                                email = email,
+                                otpType = type
+                            )
+                        }
+
+                        composable(
+                            route = "new_password/{email}",
+                            arguments = listOf(
+                                navArgument("email") { type = NavType.StringType }
+                            )
+                        ) { backStackEntry ->
+                            val email = backStackEntry.arguments?.getString("email") ?: ""
+                            NewPasswordScreen(navController = navController, email = email)
+                        }
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MyMobilePracticTheme {
-        Greeting("Android")
     }
 }

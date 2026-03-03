@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.examen.ui.theme.ExamenTheme
-import com.example.examen.ui.viewModel.SignUpViewModel
+import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.viewModel.SignUpViewModel
 import kotlin.let
 import kotlin.text.isNotBlank
 import kotlin.text.trim

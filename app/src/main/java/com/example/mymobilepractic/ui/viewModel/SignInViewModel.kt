@@ -1,4 +1,4 @@
-package com.example.mymobilepractic.ui.viewmodel
+package com.example.mymobilepractic.ui.viewModel
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel

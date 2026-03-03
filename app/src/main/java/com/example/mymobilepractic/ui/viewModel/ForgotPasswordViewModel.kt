@@ -1,37 +1,32 @@
-package com.example.mymobilepractic.ui.viewmodel
+package com.example.mymobilepractic.ui.viewModel
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.NavController
 import com.example.mymobilepractic.data.RetrofitInstance
-import com.example.mymobilepractic.data.model.SignUpRequest
 import kotlinx.coroutines.launch
+import kotlin.to
 
-class SignUpViewModel : ViewModel() {
-    val isLoading = mutableStateOf(false)
+class ForgotPasswordViewModel : ViewModel() {
+    val showDialog = mutableStateOf(false)
     val errorMessage = mutableStateOf<String?>(null)
 
-    fun signUp(email: String, password: String, navController: NavController) {
+    fun sendRecoveryEmail(email: String) {
         viewModelScope.launch {
             try {
-                isLoading.value = true
                 errorMessage.value = null
 
                 val response = RetrofitInstance.userManagementService
-                    .signUp(SignUpRequest(email, password))
+                    .recoverPassword(mapOf("email" to email))
 
                 if (response.isSuccessful) {
-
-                    navController.navigate("verifyOTP/$email/signup")
+                    // Письмо отправлено – показываем диалог "Проверьте email"
+                    showDialog.value = true
                 } else {
-                    errorMessage.value = "Ошибка: ${response.code()}"
+                    errorMessage.value = "Ошибка: ${response.code()} ${response.message()}"
                 }
-
             } catch (e: Exception) {
                 errorMessage.value = "Ошибка сети: ${e.message}"
-            } finally {
-                isLoading.value = false
             }
         }
     }

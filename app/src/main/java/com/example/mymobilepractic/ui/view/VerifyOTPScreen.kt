@@ -26,7 +26,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
 import com.example.mymobilepractic.ui.viewModel.VerifyOTPViewModel
 
 /**
@@ -217,7 +218,7 @@ fun OtpCell(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun VerifyOTPScreenPreview() {
-    ExamenTheme {
+    MyMobilePracticTheme {
         val navController = rememberNavController()
         VerifyOTPScreen(
             navController = navController,

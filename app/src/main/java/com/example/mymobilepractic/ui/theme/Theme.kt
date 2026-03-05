@@ -105,7 +105,7 @@ val AppTypography = Typography(
 )
 
 @Composable
-fun ExamenTheme(content: @Composable () -> Unit) {
+fun MyMobilePracticTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightColorScheme,
         typography = AppTypography,

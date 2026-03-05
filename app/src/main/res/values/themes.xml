@@ -2,16 +2,17 @@
 <resources>
 
     <!-- Обычная тема приложения (без ActionBar) -->
-    <style name="Theme.examen.App" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.MyMobilePractic.App" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
+
     <!-- Тема для системного SplashScreen -->
-    <style name="Theme.examen" parent="Theme.SplashScreen">
+    <style name="Theme.MyMobilePractic" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.examen.App</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyMobilePractic.App</item>
     </style>
 
 </resources>

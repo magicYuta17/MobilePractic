@@ -29,9 +29,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
 import com.example.mymobilepractic.ui.viewModel.SignInViewModel
 import com.example.mymobilepractic.data.model.SignInRequest
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
 import kotlin.text.trim
 
 /**
@@ -274,12 +275,12 @@ private fun StyledTextField(
  * @email konkinhokage@gmail.com
  *
  * Preview-функция для предварительного просмотра экрана авторизации
- * в Android Studio с применением темы ExamenTheme.
+ * в Android Studio с применением темы MyMobilePracticTheme.
  */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginScreenPreview() {
-    ExamenTheme {
+    MyMobilePracticTheme {
         val navController = rememberNavController()
         LoginScreen(navController = navController)
     }

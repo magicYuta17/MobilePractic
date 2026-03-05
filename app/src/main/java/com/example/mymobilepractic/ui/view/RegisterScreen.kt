@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
 import com.example.mymobilepractic.ui.viewModel.SignUpViewModel
 import kotlin.let
 import kotlin.text.isNotBlank
@@ -242,12 +242,12 @@ fun ShieldCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
  * @email konkinhokage@gmail.com
  *
  * Preview-функция для предварительного просмотра экрана регистрации
- * в Android Studio с применением темы ExamenTheme.
+ * в Android Studio с применением темы MyMobilePracticTheme.
  */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun RegisterScreenPreview() {
-    ExamenTheme {
+    MyMobilePracticTheme {
         val navController = rememberNavController()
         RegisterScreen(navController = navController)
     }

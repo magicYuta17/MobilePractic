@@ -14,41 +14,62 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.mymobilepractic.ui.theme.ExamenTheme
+import com.example.mymobilepractic.data.UserSession
+import com.example.mymobilepractic.ui.theme.MyMobilePracticTheme
 import com.example.mymobilepractic.ui.view.*
 
+/**
+ * @author Nikita Konkin Hokage
+ * @email konkinhokage@gmail.com
+ *
+ * Главная точка входа в приложение. Инициализирует splash-экран, включает режим
+ * edge-to-edge отображения, устанавливает тему MyMobilePracticTheme и настраивает навигацию
+ * между экранами: регистрация, вход, восстановление пароля, верификация OTP-кода
+ * и установка нового пароля. Стартовым экраном является экран регистрации.
+ */
 class MainActivity : ComponentActivity() {
-
-    /**
-     * @author Nikita Konkin Hokage
-     * @email konkinhokage@gmail.com
-     *
-     * Главная точка входа в приложение. Инициализирует splash-экран, включает режим
-     * edge-to-edge отображения, устанавливает тему ExamenTheme и настраивает навигацию
-     * между экранами: регистрация, вход, восстановление пароля, верификация OTP-кода
-     * и установка нового пароля. Стартовым экраном является экран регистрации.
-     */
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         setContent {
-            ExamenTheme {
+            MyMobilePracticTheme {
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(
                         navController = navController,
-                        startDestination = "register",
+                        startDestination = "onboard1",
                         modifier = Modifier.padding(innerPadding)
                     ) {
+                        composable("onboard1") { Onboard1Screen(navController) }
+                        composable("onboard2") { Onboard2Screen(navController) }
+                        composable("onboard3") { Onboard3Screen(navController) }
+
                         composable("login") { LoginScreen(navController = navController) }
                         composable("register") { RegisterScreen(navController = navController) }
+
+                        composable("home") { HomeScreen(navController = navController) }
+                        composable("profile") {
+                            val userId = UserSession.userId
+                            val accessToken = UserSession.accessToken
+
+                            if (userId != null && accessToken != null) {
+                                ProfileScreen(
+                                    navController = navController,
+                                    userId = userId,
+                                    accessToken = accessToken
+                                )
+                            } else {
+                                LoginScreen(navController = navController)
+                            }
+                        }
 
                         composable("forgot_password") {
                             ForgotPasswordScreen(navController)
                         }
+
                         composable(
                             route = "verifyOTP/{email}/{type}",
                             arguments = listOf(

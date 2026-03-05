@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Общее -->
-    <string name="app_name">examen</string>
+    <string name="app_name">MyMobilePractic</string>
 
     <!-- Home -->
     <string name="home_title">Главная</string>

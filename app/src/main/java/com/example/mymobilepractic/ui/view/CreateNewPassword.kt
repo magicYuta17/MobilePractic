@@ -18,15 +18,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.mymobilepractic.R
 import com.example.mymobilepractic.ui.viewModel.NewPasswordViewModel
 
 /**
- * Экран для установки нового пароля после подтверждения OTP.
- * Передается email, полученный из OTP‑экрана.
+ * Экран установки нового пароля после подтверждения OTP-кода
+ * Позволяет пользователю ввести и подтвердить новый пароль
  *
- * @param navController Навигационный контроллер для возврата или перехода
- * @param email Email, на который пришел OTP, и который используется для сброса пароля
- * @param viewModel Вьюмодель для управления состоянием
+ * @param navController навигационный контроллер для переходов между экранами
+ * @param email email пользователя, переданный с OTP-экрана (ВАЖНО: используется для идентификации)
+ * @param viewModel view-model для обработки логики смены пароля (получается через viewModel())
  */
 @Composable
 fun NewPasswordScreen(
@@ -34,41 +35,55 @@ fun NewPasswordScreen(
     email: String, // ВАЖНО: сюда передаём email из OTP‑экрана
     viewModel: NewPasswordViewModel = viewModel()
 ) {
-    // Храним введенный новый пароль
-    var password by remember { mutableStateOf("") }
-    // Храним подтверждение пароля
-    var confirmPassword by remember { mutableStateOf("") }
+    // Состояния для хранения введенных паролей
+    var password by remember { mutableStateOf("") } // Основной пароль
+    var confirmPassword by remember { mutableStateOf("") } // Подтверждение пароля
 
-    // Валидируем пароль: минимум 6 символов и совпадение с подтверждением
+    /**
+     * Валидация введенных данных:
+     * - длина пароля не менее 6 символов
+     * - пароль и подтверждение совпадают
+     * Результат используется для активации/деактивации кнопки "Сохранить"
+     */
     val isValid = password.length >= 6 && password == confirmPassword
 
-    // Основной контейнер с фоном белого цвета
+    // Основная поверхность экрана на весь размер
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
-        // Колонка для вертикального расположения элементов
+        // Вертикальная колонка с отступами по краям
         Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
+            // Верхний отступ для визуального баланса
             Spacer(modifier = Modifier.height(50.dp))
-            // Кнопка "Назад" для возврата назад
+
+            // Кнопка "Назад" для возврата к предыдущему экрану (OTP)
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFF7F7F7))
-                    .clickable { navController.popBackStack() }, // возвращает на предыдущий экран
+                    .size(32.dp) // Размер кнопки 32x32 dp
+                    .clip(RoundedCornerShape(8.dp)) // Скругление углов
+                    .background(Color(0xFFF7F7F7)) // Светло-серый фон
+                    .clickable { navController.popBackStack() }, // Возврат на предыдущий экран
                 contentAlignment = Alignment.Center
             ) {
-                // Можно разместить иконку или оставить пустым
+                // Иконка стрелки назад
+                Icon(
+                    painter = painterResource(id = R.drawable.arrow),
+                    contentDescription = null, // Декоративный элемент, описание не требуется
+                    tint = Color.Black
+                )
             }
 
+            // Отступ после кнопки
             Spacer(modifier = Modifier.height(30.dp))
+
             // Заголовок экрана
             Text(
                 "Задать Новый Пароль",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                textAlign = TextAlign.Center, // Выравнивание по центру
+                modifier = Modifier.fillMaxWidth() // На всю ширину
             )
-            // Подзаголовок с инструкцией
+
+            // Подзаголовок с пояснением
             Text(
                 "Установите Новый Пароль Для Входа В\nВашу Учетную Запись",
                 fontSize = 14.sp,
@@ -77,29 +92,43 @@ fun NewPasswordScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            // Отступ перед полями ввода
             Spacer(modifier = Modifier.height(40.dp))
-            // Поле для ввода пароля
+
+            // Метка для поля "Пароль"
             Text("Пароль", fontWeight = FontWeight.Medium)
             Spacer(modifier = Modifier.height(6.dp))
+
+            /**
+             * Поле ввода нового пароля
+             * Использует PasswordVisualTransformation для скрытия символов
+             */
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it },
-                visualTransformation = PasswordVisualTransformation(),
+                onValueChange = { password = it }, // Обновление состояния при вводе
+                visualTransformation = PasswordVisualTransformation(), // Скрытие ввода (точки вместо символов)
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                placeholder = { Text("********") },
+                shape = RoundedCornerShape(12.dp), // Скругленные углы
+                placeholder = { Text("********") }, // Текст-подсказка
                 colors = OutlinedTextFieldDefaults.colors(
-                    unfocusedContainerColor = Color(0xFFF7F7F7),
-                    focusedContainerColor = Color(0xFFF7F7F7),
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedBorderColor = Color.Transparent
+                    unfocusedContainerColor = Color(0xFFF7F7F7), // Цвет фона когда поле не в фокусе
+                    focusedContainerColor = Color(0xFFF7F7F7),   // Цвет фона когда поле в фокусе
+                    unfocusedBorderColor = Color.Transparent,    // Убираем рамку когда не в фокусе
+                    focusedBorderColor = Color.Transparent       // Убираем рамку когда в фокусе
                 )
             )
 
+            // Отступ между полями
             Spacer(modifier = Modifier.height(16.dp))
-            // Поле для подтверждения пароля
+
+            // Метка для поля "Подтверждение пароля"
             Text("Подтверждение пароля", fontWeight = FontWeight.Medium)
             Spacer(modifier = Modifier.height(6.dp))
+
+            /**
+             * Поле для подтверждения пароля
+             * Должно совпадать с первым полем для успешной валидации
+             */
             OutlinedTextField(
                 value = confirmPassword,
                 onValueChange = { confirmPassword = it },
@@ -115,31 +144,37 @@ fun NewPasswordScreen(
                 )
             )
 
+            // Отступ перед кнопкой
             Spacer(modifier = Modifier.height(30.dp))
-            // Кнопка "Сохранить"
+
+            /**
+             * Кнопка сохранения нового пароля
+             * Активируется только при выполнении условий валидации и отсутствии загрузки
+             */
             Button(
                 onClick = {
-                    // Тут предполагается вызов логики сохранения нового пароля
-                    // Например, можно вызвать функцию из viewModel, передав email и новые пароли
+                    // Вызов метода viewModel для смены пароля
+                    // Передаем очищенный от пробелов email и новый пароль
+                    viewModel.changePassword(email.trim(), password.trim(), navController)
                 },
-                enabled = isValid && !viewModel.isLoading.value, // блокируем, если не валидно или идет загрузка
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
+                enabled = isValid && !viewModel.isLoading.value, // Кнопка активна только при валидных данных и не в процессе загрузки
+                modifier = Modifier.fillMaxWidth().height(50.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF48B2E7),
-                    disabledContainerColor = Color(0xFF2B6B8B),
-                    contentColor = Color.White
+                    containerColor = Color(0xFF48B2E7),        // Активный цвет кнопки (голубой)
+                    disabledContainerColor = Color(0xFF2B6B8B), // Неактивный цвет кнопки (темно-синий)
+                    contentColor = Color.White                  // Цвет текста (белый)
                 )
             ) {
-                // Показываем индикатор загрузки, если идет процесс
+                // Условный показ: индикатор загрузки или текст
                 if (viewModel.isLoading.value) {
+                    // Показываем круговой индикатор во время выполнения запроса
                     CircularProgressIndicator(
                         color = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
                 } else {
+                    // Показываем текст "Сохранить" в обычном состоянии
                     Text("Сохранить")
                 }
             }

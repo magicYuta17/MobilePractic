@@ -1,16 +1,14 @@
 package com.example.mymobilepractic.ui.view
 
-import androidx.compose.foundation.ExperimentalFoundationApi
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -22,47 +20,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.mymobilepractic.R
-import kotlinx.coroutines.launch
-import kotlin.text.isNotEmpty
 
-
-
-/**
- * @author Nikita Konkin Hokage
- * @email konkinhokage@gmail.com
- */
-
-
-@OptIn(ExperimentalFoundationApi::class)
+@SuppressLint("Range")
 @Composable
-fun OnboardingScreen(navController: NavHostController) {
-    // Создаем состояние Pager для управления прокруткой страниц
-    val pagerState = rememberPagerState(pageCount = { 3 }) // 3 слайда
-    val coroutineScope = rememberCoroutineScope() // Для асинхронных анимаций прокрутки
-
-    // Данные каждого слайда
-    val pages = listOf(
-        OnboardPageData(
-            imageRes = R.drawable.onboard1,
-            title = "ДОБРО\nПОЖАЛОВАТЬ",
-            subtitle = "",
-            isFirstPage = true
-        ),
-        OnboardPageData(
-            imageRes = R.drawable.onboard2,
-            title = "Начнем\nпутешествие",
-            subtitle = "Умная, великолепная и модная\nколлекция. Изучите сейчас",
-            isFirstPage = false
-        ),
-        OnboardPageData(
-            imageRes = R.drawable.onboard3,
-            title = "У Вас Есть Сила,\nЧтобы",
-            subtitle = "В вашей комнате много красивых\nи привлекательных растений",
-            isFirstPage = false
-        )
-    )
-
-    // Фон градиентного цвета с вертикальным градиентом
+fun Onboard1Screen(navController: NavHostController) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -76,153 +37,199 @@ fun OnboardingScreen(navController: NavHostController) {
                 )
             )
     ) {
-        // Основной контейнер с отступами
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 24.dp, vertical = 32.dp),
-            verticalArrangement = Arrangement.SpaceBetween // Распределение по вертикали
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Spacer(modifier = Modifier.height(16.dp)) // Верхний отступ
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Свайпинг страниц с помощью HorizontalPager
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.weight(1f) // Заполняет большую часть экрана
-            ) { page ->
-                // Отрисовка каждого слайда
-                OnboardPage(
-                    data = pages[page]
-                )
-            }
-
-            // Колонка для индикаторов и кнопки
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.End
             ) {
-                // Строка с индикаторами страницы
+                Image(
+                    painter = painterResource(id = R.drawable.onboard1),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxWidth(1.15f)
+                        .height(320.dp)
+                        .offset(x = 20.dp, y = (-20).dp)
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Text(
+                    text = "ДОБРО\nПОЖАЛОВАТЬ",
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
                 Row(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(vertical = 16.dp)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    // Генерируем индикаторы в зависимости от количества страниц
-                    repeat(pagerState.pageCount) { index ->
-                        val isSelected = pagerState.currentPage == index
+                    repeat(3) { index ->
                         Box(
                             modifier = Modifier
                                 .padding(horizontal = 4.dp)
-                                // ширина: 24dp для выбранной, 8dp для невыбранной
-                                .width(if (isSelected) 24.dp else 8.dp)
+                                .width(if (index == 0) 24.dp else 8.dp)
                                 .height(6.dp)
-                                // фон у индикаторов: выделенный или полупрозрачный
                                 .background(
-                                    color = if (isSelected) Color.White else Color(0x55FFFFFF),
+                                    color = if (index == 0) Color.White else Color(0x55FFFFFF),
                                     shape = RoundedCornerShape(3.dp)
                                 )
                         )
                     }
                 }
+            }
 
-                // Кнопка действия (Далее / Завершить)
-                Button(
-                    onClick = {
-                        // Обработка нажатия — анимация или переход
-                        coroutineScope.launch {
-                            if (pagerState.currentPage < pagerState.pageCount - 1) {
-                                // Переход на следующую страницу
-                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                            } else {
-                                // Завершение онбординга — переход на экран регистрации
-                                navController.navigate("register")
-                            }
-                        }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    shape = RoundedCornerShape(20.dp),
-                    // Цвета кнопки и текста
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = Color(0xFF48B2E7)
-                    )
-                ) {
-                    // Текст на кнопке: "Далее" или "Завершить"
-                    Text(
-                        text = if (pagerState.currentPage == pagerState.pageCount - 1) "Завершить" else "Далее",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
+            Button(
+                onClick = { navController.navigate("onboard2") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF48B2E7)
+                )
+            ) {
+                Text(text = "Начать", fontSize = 16.sp, fontWeight = FontWeight.Medium)
             }
         }
     }
 }
 
-// Данные для каждого слайда
-data class OnboardPageData(
-    val imageRes: Int,
-    val title: String,
-    val subtitle: String,
-    val isFirstPage: Boolean
-)
-
-// Компонент для отображения отдельного слайда
 @Composable
-fun OnboardPage(
-    data: OnboardPageData
+fun Onboard2Screen(navController: NavHostController) {
+    OnboardBase(
+        imageRes = R.drawable.onboard2,
+        title = "Начнем\nпутешествие",
+        subtitle = "Умная, великолепная и модная\nколлекция. Изучите сейчас",
+        buttonText = "Далее",
+        onButtonClick = { navController.navigate("onboard3") },
+        indicatorIndex = 1
+    )
+}
+
+@Composable
+fun Onboard3Screen(navController: NavHostController) {
+    OnboardBase(
+        imageRes = R.drawable.onboard3,
+        title = "У Вас Есть Сила,\nЧтобы",
+        subtitle = "В вашей комнате много красивых\nи привлекательных растений",
+        buttonText = "Далее",
+        onButtonClick = { navController.navigate("register") },
+        indicatorIndex = 2
+    )
+}
+
+@SuppressLint("Range")
+@Composable
+private fun OnboardBase(
+    imageRes: Int,
+    title: String,
+    subtitle: String,
+    buttonText: String,
+    onButtonClick: () -> Unit,
+    indicatorIndex: Int
 ) {
-    // Колонка для всего содержимого слайда
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 0.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Специальное позиционирование и изображение для первого слайда
-        if (data.isFirstPage) {
-            Image(
-                painter = painterResource(id = data.imageRes),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth() // немного больше ширины экрана
-                    .height(320.dp)
-                    .offset(x = 20.dp, y = (-20).dp)
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF48B2E7),
+                        Color(0xFF44A9DC),
+                        Color(0xFF2B6B8B)
+                    )
+                )
             )
-        } else {
-            // Стандартное позиционирование для остальных слайдов
-            Image(
-                painter = painterResource(id = data.imageRes),
-                contentDescription = null,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp, vertical = 32.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Image(
+                    painter = painterResource(id = imageRes),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxWidth(1.25f)
+                        .height(340.dp)
+                        .offset(y = (-40).dp)
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = title,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    textAlign = TextAlign.Center
+                )
+
+                if (subtitle.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = subtitle,
+                        fontSize = 14.sp,
+                        color = Color(0xFFE0E0E0),
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    repeat(3) { index ->
+                        Box(
+                            modifier = Modifier
+                                .padding(horizontal = 4.dp)
+                                .width(if (index == indicatorIndex) 24.dp else 8.dp)
+                                .height(6.dp)
+                                .background(
+                                    color = if (index == indicatorIndex) Color.White else Color(0x55FFFFFF),
+                                    shape = RoundedCornerShape(3.dp)
+                                )
+                        )
+                    }
+                }
+            }
+
+            Button(
+                onClick = onButtonClick,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(340.dp)
-                    .offset(y = (-40).dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(if (data.isFirstPage) 24.dp else 16.dp))
-
-        // Заголовок
-        Text(
-            text = data.title,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.White,
-            textAlign = TextAlign.Center
-        )
-
-        // Если есть подкрепляющий текст, отображаем его
-        if (data.subtitle.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = data.subtitle,
-                fontSize = 14.sp,
-                color = Color(0xFFE0E0E0),
-                textAlign = TextAlign.Center
-            )
+                    .height(52.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF48B2E7)
+                )
+            ) {
+                Text(text = buttonText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            }
         }
     }
 }

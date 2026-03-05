@@ -26,12 +26,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.mymobilepractic.R
 
-
-
-/**
- * @author Nikita Konkin Hokage
- * @email konkinhokage@gmail.com
- */
 data class Product(
     val id: Int,
     val name: String,

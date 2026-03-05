@@ -22,7 +22,7 @@ import com.example.mymobilepractic.R
 import com.example.mymobilepractic.ui.viewModel.NewPasswordViewModel
 
 /**
- * Экран установки нового пароля после подтверждения OTP-кода
+ * Экран установки нового пароля после подтверждения OTP-кода.
  * Позволяет пользователю ввести и подтвердить новый пароль
  *
  * @param navController навигационный контроллер для переходов между экранами

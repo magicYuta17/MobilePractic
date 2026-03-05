@@ -43,7 +43,7 @@ data class Product(
 /**
  * Главный экран приложения с лентой рекомендаций, категориями и популярными товарами
  *
- * @param navController навигационный контроллер для переходов между экранами
+ * @param navController навигационный контроллер для  переходов между экранами
  */
 @Composable
 fun HomeScreen(navController: NavHostController) {

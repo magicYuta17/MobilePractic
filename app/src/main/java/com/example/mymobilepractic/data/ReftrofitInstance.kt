@@ -23,7 +23,7 @@ object RetrofitInstance {
         .build()
 
     private val retrofit = Retrofit.Builder()
-        .baseUrl(SUPABASE_URL)
+        .baseUrl(com.example.mymobilepractic.data.RetrofitInstance.SUPABASE_URL)
         .addConverterFactory(GsonConverterFactory.create())
         .client(client)
         .build()
